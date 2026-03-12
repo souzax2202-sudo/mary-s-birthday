@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página 3 💙</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a1f3d, #102c54, #1b3f7a);
+            color: white;
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hearts span {
+            position: absolute;
+            font-size: 18px;
+            opacity: 0.2;
+            animation: float 12s linear infinite;
+        }
+
+        .hearts span:nth-child(1) {
+            left: 3%;
+            animation-delay: 0s;
+        }
+
+        .hearts span:nth-child(2) {
+            left: 8%;
+            animation-delay: 2s;
+        }
+
+        .hearts span:nth-child(3) {
+            left: 13%;
+            animation-delay: 4s;
+        }
+
+        .hearts span:nth-child(4) {
+            left: 18%;
+            animation-delay: 1s;
+        }
+
+        .hearts span:nth-child(5) {
+            left: 23%;
+            animation-delay: 3s;
+        }
+
+        .hearts span:nth-child(6) {
+            left: 28%;
+            animation-delay: 5s;
+        }
+
+        .hearts span:nth-child(7) {
+            left: 33%;
+            animation-delay: 2s;
+        }
+
+        .hearts span:nth-child(8) {
+            left: 38%;
+            animation-delay: 6s;
+        }
+
+        .hearts span:nth-child(9) {
+            left: 43%;
+            animation-delay: 3s;
+        }
+
+        .hearts span:nth-child(10) {
+            left: 48%;
+            animation-delay: 7s;
+        }
+
+        .hearts span:nth-child(11) {
+            left: 53%;
+            animation-delay: 4s;
+        }
+
+        .hearts span:nth-child(12) {
+            left: 58%;
+            animation-delay: 8s;
+        }
+
+        .hearts span:nth-child(13) {
+            left: 63%;
+            animation-delay: 1s;
+        }
+
+        .hearts span:nth-child(14) {
+            left: 68%;
+            animation-delay: 9s;
+        }
+
+        .hearts span:nth-child(15) {
+            left: 73%;
+            animation-delay: 5s;
+        }
+
+        .hearts span:nth-child(16) {
+            left: 78%;
+            animation-delay: 2s;
+        }
+
+        .hearts span:nth-child(17) {
+            left: 83%;
+            animation-delay: 6s;
+        }
+
+        .hearts span:nth-child(18) {
+            left: 88%;
+            animation-delay: 4s;
+        }
+
+        .hearts span:nth-child(19) {
+            left: 92%;
+            animation-delay: 7s;
+        }
+
+        .hearts span:nth-child(20) {
+            left: 96%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% {
+                top: 110%;
+                opacity: 0;
+                transform: translateY(0);
+            }
+
+            20% {
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateY(-50vh);
+            }
+
+            100% {
+                top: -10%;
+                opacity: 0;
+                transform: translateY(-100vh);
+            }
+        }
+
+        .box {
+            height: 420px;
+            position: absolute;
+            width: 450px;
+            background: #ffffff10;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            box-sizing: border-box;
+            transition: 0.4s;
+            z-index: 0;
+        }
+
+        .box:hover {
+
+            .top-box:hover,
+            .bottom-box:hover,
+            .right-box:hover,
+            .bottom-right-box:hover {
+                transform: translateY(-8px);
+            }
+        }
+
+        .left-box {
+            top: 50%;
+            left: 80px;
+            transform: translateY(-50%);
+            width: 380px;
+            height: 420px;
+            z-index: 1;
+        }
+
+        .center-box {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 520px;
+            height: 750px;
+            z-index: 1;
+        }
+
+        .right-box {
+            top: 50%;
+            right: 80px;
+            transform: translateY(-50%);
+            width: 380px;
+            height: 420px;
+            z-index: 1;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .card img {
+            position: relative;
+            width: 100%;
+            max-height: 240px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            z-index: 1;
+        }
+
+        .text-box {
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .text-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .text-box::-webkit-scrollbar-thumb {
+            background: linear-gradient(#4da6ff, #00c6ff);
+            border-radius: 10px;
+        }
+
+        .btn-voltar {
+            position: absolute;
+            bottom: 30px;
+            left: 45%;
+            transform: translateX(-50%);
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #4da6ff, #ffffff);
+            padding: 20px 40px;
+            border-radius: 30px;
+            transition: 0.4s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-voltar:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 0 20px #4da6ff;
+        }
+
+        .botao-proximo {
+            position: absolute;
+            bottom: 30px;
+            left: 55%;
+            transform: translateX(-50%);
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #4da6ff, #ffffff);
+            padding: 20px 40px;
+            border-radius: 30px;
+            transition: 0.4s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .botao-proximo:hover {
+            background-color: #0099cc;
+            box-shadow: 0 0 20px #4da6ff;
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .ponto {
+            fill: #4da6ff;
+
+            filter:
+                drop-shadow(0 0 2px #4da6ff) drop-shadow(0 0 2px #4da6ff);
+
+            transform-origin: center;
+            transform-box: fill-box;
+
+            animation: pulsePonto 2s infinite ease-in-out;
+        }
+
+        @keyframes pulsePonto {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .chain-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .chain-svg path {
+            fill: none;
+            stroke: url(#chainGradient);
+            stroke-width: 5;
+            stroke-dasharray: 14 10;
+            filter: drop-shadow(0 0 6px #4da6ff);
+            animation: chainMove 5s linear infinite;
+        }
+
+        @keyframes chainMove {
+            from {
+                stroke-dashoffset: 0;
+            }
+
+            to {
+                stroke-dashoffset: 250;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("https://www.transparenttextures.com/patterns/stardust.png");
+            opacity: 1;
+            z-index: 0;
+            pointer-events: none;
+            animation: starsMove 20s linear infinite;
+        }
+
+        @keyframes starsMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 1000px 1000px;
+            }
+        }
+
+        .teia {
+            mix-blend-mode: screen;
+            position: fixed;
+            width: 200px;
+            pointer-events: none;
+            z-index: 2;
+
+
+        }
+
+        .teia-top-left {
+            top: -15px;
+            left: -25px;
+        }
+
+        .teia-top-right {
+            top: -15px;
+            right: -25px;
+        }
+
+        .teia-bottom-left {
+            bottom: -20px;
+            left: -25px;
+        }
+
+        .teia-bottom-right {
+            bottom: -35px;
+            right: -35px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="teia1.png" class="teia teia-top-left"> <img src="teia2.png" class="teia teia-top-right">
+    <img src="teia3.png" class="teia teia-bottom-left"> <img src="teia4.png" class="teia teia-bottom-right">
+
+
+
+    <div class="stars"></div>
+
+    <div class="hearts">
+        <span>💙</span><span>🤍</span><span>💙</span><span>🤍</span><span>💙</span>
+        <span>🤍</span><span>💙</span><span>🤍</span><span>💙</span><span>🤍</span>
+        <span>💙</span><span>🤍</span><span>💙</span><span>🤍</span><span>💙</span>
+        <span>🤍</span><span>💙</span><span>🤍</span><span>💙</span><span>🤍</span>
+    </div>
+
+    <div class="box left-box">
+        <div class="card">
+            <img src="bnt.jpeg" alt="">
+            <div class="text-box">
+                <p>Algumas lembranças são simples, mas guardam sentimentos enormes.</p>
+                <p>E cada detalhe seu sempre foi especial.</p>
+                <p>Cada traço seu é totalmente perfeito</p>
+                <p>O seu sorriso sendo uma das partes mais bonitas em você.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="box center-box">
+        <div class="card">
+            <div class="stars"></div>
+            <img src="linda.jpeg">
+            <div class="text-box">
+                <p>Com o tempo as pessoas mudam, crescem, vivem novas fases.</p>
+
+                <p>Mas algumas coisas nunca mudam…</p>
+
+                <p>A forma como certas pessoas continuam sendo especiais.</p>
+
+                <p>E você é uma dessas pessoas.</p>
+
+                <p>Essa mulher que você esta se tornando é a mais perfeita que eu ja vi.</p>
+
+                <p>A pessoa que eu conheci a uns anos atrás é totalmente diferente dessa pessoa que você é agora.</p>
+
+                <p>Você se mostrou totalmente melhor do que era antes e se tornou essa pessoa maravilhosa que é hoje.
+                </p>
+
+                <p>E eu tenho muito orgulho dessa pessoa que você é, eu estive em vários momentos da sua vida e sei
+                    muito do que ja passou e posso afirmar que você é uma mulher muito forte.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="box right-box">
+        <div class="card">
+            <img src="bochecha.jpeg">
+            <div class="text-box">
+                <p>Nunca pare de ser essa pessoa maravilhosa que você é</p>
+
+                <p>E nunca deixe de sorrir, pois seu sorriso contagia todo o ambiente</p>
+
+                <p>Seus olhos tem um brilho que qualquer astro teria inveja</p>
+
+                <p>Você foi a pessoa que marcou a minha vida e que eu quero q esteja aqui pra toda vida...</p>
+            </div>
+        </div>
+    </div>
+
+    <svg class="chain-svg" viewBox="0 0 1920 1080">
+
+        <defs>
+            <linearGradient id="chainGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4da6ff" />
+                <stop offset="50%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#4da6ff" />
+            </linearGradient>
+        </defs>
+
+
+        <path d="M 420 540 Q 600 450 685 495" />
+        <path d="M 1500 540 Q 1320 450 1240 500" />
+
+        <circle cx="415" cy="540" r="11" class="ponto" />
+        <circle cx="675" cy="490" r="11" class="ponto" />
+
+        <circle cx="1503" cy="543" r="11" class="ponto" />
+        <circle cx="1245" cy="495" r="11" class="ponto" />
+
+    </svg>
+
+    <button class="btn-voltar" onclick="window.location.href='pagina2.html'">Voltar</button>
+
+    <a href="pagina4.html">
+        <button class="botao-proximo">Próximo</button>
+    </a>
+
+</body>
+
+</html>

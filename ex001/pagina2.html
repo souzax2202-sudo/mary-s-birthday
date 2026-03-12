@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você 💙</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a1f3d, #102c54, #1b3f7a);
+            color: white;
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 1.5s ease;
+        }
+
+        header {
+            position: absolute;
+            overflow: hidden;
+            background: transparent;
+            padding: 20px;
+            text-align: center;
+            width: 40%;
+            margin-top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 25px;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 25px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            letter-spacing: 4px;
+            background: linear-gradient(45deg, #4da6ff, #ffffff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hearts span {
+            position: absolute;
+            font-size: 18px;
+            opacity: 0.2;
+            animation: float 12s linear infinite;
+        }
+
+        .hearts span:nth-child(1) {
+            left: 3%;
+            animation-delay: 0s;
+            font-size: 15px;
+        }
+
+        .hearts span:nth-child(2) {
+            left: 8%;
+            animation-delay: 2s;
+        }
+
+        .hearts span:nth-child(3) {
+            left: 13%;
+            animation-delay: 4s;
+            font-size: 22px;
+        }
+
+        .hearts span:nth-child(4) {
+            left: 18%;
+            animation-delay: 1s;
+        }
+
+        .hearts span:nth-child(5) {
+            left: 23%;
+            animation-delay: 3s;
+        }
+
+        .hearts span:nth-child(6) {
+            left: 28%;
+            animation-delay: 5s;
+            font-size: 20px;
+        }
+
+        .hearts span:nth-child(7) {
+            left: 33%;
+            animation-delay: 2s;
+        }
+
+        .hearts span:nth-child(8) {
+            left: 38%;
+            animation-delay: 6s;
+        }
+
+        .hearts span:nth-child(9) {
+            left: 43%;
+            animation-delay: 3s;
+            font-size: 17px;
+        }
+
+        .hearts span:nth-child(10) {
+            left: 48%;
+            animation-delay: 7s;
+        }
+
+        .hearts span:nth-child(11) {
+            left: 53%;
+            animation-delay: 4s;
+        }
+
+        .hearts span:nth-child(12) {
+            left: 58%;
+            animation-delay: 8s;
+            font-size: 23px;
+        }
+
+        .hearts span:nth-child(13) {
+            left: 63%;
+            animation-delay: 1s;
+        }
+
+        .hearts span:nth-child(14) {
+            left: 68%;
+            animation-delay: 9s;
+        }
+
+        .hearts span:nth-child(15) {
+            left: 73%;
+            animation-delay: 5s;
+            font-size: 19px;
+        }
+
+        .hearts span:nth-child(16) {
+            left: 78%;
+            animation-delay: 2s;
+        }
+
+        .hearts span:nth-child(17) {
+            left: 83%;
+            animation-delay: 6s;
+        }
+
+        .hearts span:nth-child(18) {
+            left: 88%;
+            animation-delay: 4s;
+            font-size: 16px;
+        }
+
+        .hearts span:nth-child(19) {
+            left: 92%;
+            animation-delay: 7s;
+        }
+
+        .hearts span:nth-child(20) {
+            left: 96%;
+            animation-delay: 3s;
+            font-size: 21px;
+        }
+
+        .hearts span:nth-child(21) {
+            left: 12%;
+            animation-delay: 10s;
+        }
+
+        .hearts span:nth-child(22) {
+            left: 37%;
+            animation-delay: 11s;
+        }
+
+        .hearts span:nth-child(23) {
+            left: 59%;
+            animation-delay: 9s;
+        }
+
+        .hearts span:nth-child(24) {
+            left: 74%;
+            animation-delay: 12s;
+        }
+
+        .hearts span:nth-child(25) {
+            left: 85%;
+            animation-delay: 13s;
+            font-size: 24px;
+        }
+
+        @keyframes float {
+            0% {
+                top: 110%;
+                opacity: 0;
+                transform: translateY(0) scale(1);
+            }
+
+            20% {
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateY(-50vh) scale(1.1);
+            }
+
+            100% {
+                top: -10%;
+                opacity: 0;
+                transform: translateY(-100vh) scale(0.9);
+            }
+        }
+
+        .box {
+            height: 420px;
+            position: absolute;
+            width: 450px;
+            background: #ffffff10;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            box-sizing: border-box;
+            transition: 0.4s;
+            z-index: 0;
+        }
+
+        .box:hover {
+
+            .top-box:hover,
+            .bottom-box:hover,
+            .right-box:hover,
+            .bottom-right-box:hover {
+                transform: translateY(-8px);
+            }
+        }
+
+        .top-box {
+            top: 40px;
+            left: 60px;
+        }
+
+        .bottom-box {
+            bottom: 40px;
+            left: 60px;
+        }
+
+        .center-box {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .right-box {
+            top: 40px;
+            right: 60px;
+        }
+
+        .bottom-right-box {
+            bottom: 40px;
+            right: 60px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .card img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+
+        .text-box {
+            max-height: 120px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .text-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .text-box::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .text-box::-webkit-scrollbar-thumb {
+            background: linear-gradient(#4da6ff, #00c6ff);
+            border-radius: 10px;
+        }
+
+        .text-box::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(#00c6ff, #0072ff);
+        }
+
+        .text-box {
+            scrollbar-width: thin;
+            scrollbar-color: #4da6ff transparent;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .botao-proximo {
+            position: absolute;
+            bottom: 30px;
+            left: 55%;
+            transform: translateX(-50%);
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #4da6ff, #ffffff);
+            padding: 20px 40px;
+            border-radius: 30px;
+            transition: 0.4s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .botao-proximo:hover {
+            background-color: #0099cc;
+            box-shadow: 0 0 20px #4da6ff;
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .ponto {
+            fill: #4da6ff;
+
+            filter:
+                drop-shadow(0 0 2px #4da6ff) drop-shadow(0 0 2px #4da6ff);
+
+            transform-origin: center;
+            transform-box: fill-box;
+
+            animation: pulsePonto 2s infinite ease-in-out;
+        }
+
+        @keyframes pulsePonto {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .chain-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .chain-svg path {
+            fill: none;
+            stroke: url(#chainGradient);
+            stroke-width: 5;
+            stroke-dasharray: 14 10;
+            filter: drop-shadow(0 0 6px #4da6ff);
+            animation: chainMove 5s linear infinite;
+        }
+
+        @keyframes chainMove {
+            from {
+                stroke-dashoffset: 0;
+            }
+
+            to {
+                stroke-dashoffset: 250;
+            }
+        }
+
+        .btn-voltar {
+            position: absolute;
+            bottom: 30px;
+            left: 45%;
+            transform: translateX(-50%);
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #4da6ff, #ffffff);
+            padding: 20px 40px;
+            border-radius: 30px;
+            transition: 0.4s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-voltar:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 0 20px #4da6ff;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("https://www.transparenttextures.com/patterns/stardust.png");
+            opacity: 1;
+            z-index: 0;
+            pointer-events: none;
+            animation: starsMove 20s linear infinite;
+        }
+
+        @keyframes starsMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 1000px 1000px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="stars"></div>
+
+    <div class="hearts">
+        <span>💙</span><span>🤍</span><span>💙</span><span>🤍</span><span>💙</span>
+        <span>🤍</span><span>💙</span><span>🤍</span><span>💙</span><span>🤍</span>
+        <span>💙</span><span>🤍</span><span>💙</span><span>🤍</span><span>💙</span>
+        <span>🤍</span><span>💙</span><span>🤍</span><span>💙</span><span>🤍</span>
+        <span>💙</span><span>🤍</span><span>💙</span><span>🤍</span><span>💙</span>
+    </div>
+    <header>
+        <h1>Um pouco de você 💙</h1>
+        <div class="hearts">
+            <span>💙</span>
+            <span>🤍</span>
+            <span>💙</span>
+            <span>🤍</span>
+            <span>💙</span>
+        </div>
+    </header>
+
+    <div class="box top-box">
+        <div class="card">
+            <img src="parque.jpeg" alt="Foto">
+            <div class="text-box">
+                <p>Aquela menina do vestidinho cresceu... e hoje, aos 15, continua sendo a parte mais bonita dos meus
+                    pensamentos</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="box bottom-box">
+        <div class="card">
+            <img src="sorriso.jpeg" alt="Foto">
+            <div class="text-box">
+                <p>Um sorriso que ilumina qualquer dia escuro...</p>
+                <p>O seu sorriso inocente carregava umam alegria tão genuína que quem via não podia deixar de se
+                    apaixonar pelo seu jeito único</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="box center-box">
+        <div class="card">
+            <img src="nenem.jpeg" alt="Foto">
+            <h2>14/03/2011</h2>
+            <div class="text-box">
+                <p>Não foi só uma data. Foi o dia em que o mundo ganhou você</p>
+                <p>E sem saber, eu ganharia alguém que um dia seria tão importante pra mim</p>
+                <p>Uma pessoa que estaria comigo em todos os momentos, sendo eles bons e ruins.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="box right-box">
+        <div class="card">
+            <img src="bj.jpeg" alt="Foto">
+            <div class="text-box">
+                <p>Mesmo tão pequena, aquele beijo já tinha a força de um abraço no coração</p>
+                <p>Era a primeira prova de que você sempre seria impossivel de esquecer</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="box bottom-right-box">
+        <div class="card">
+            <img src="brinquedo.jpeg" alt="Foto">
+            <div class="text-box">
+                <p>Brincadeiras e momentos que ficarão para sempre</p>
+                <p>Dentro desse brinquedo, com aquele sorriso e olhar curioso, você carregava toda a magia da infancia e
+                    a capacidade de encantar sem esforço</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-voltar" onclick="window.location.href='index.html'">Voltar</button>
+
+    <svg class="chain-svg" viewBox="0 0 1920 1080">
+
+        <defs>
+            <linearGradient id="chainGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4da6ff" />
+                <stop offset="50%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#4da6ff" />
+            </linearGradient>
+        </defs>
+
+        <path d="M 475 200 Q 730 285 730 320" />
+        <path d="M 475 850 Q 690 800 730 745" />
+        <path d="M 1450 200 Q 1200 285 1195 320" />
+        <path d="M 1450 850 Q 1195 800 1195 745" />
+
+        <circle cx="472" cy="200" r="11" class="ponto" />
+        <circle cx="730" cy="315" r="11" class="ponto" />
+
+        <circle cx="472" cy="850" r="11" class="ponto" />
+        <circle cx="720" cy="755" r="11" class="ponto" />
+
+        <circle cx="1450" cy="849" r="11" class="ponto" />
+        <circle cx="1195" cy="315" r="11" class="ponto" />
+
+        <circle cx="1450" cy="200" r="11" class="ponto" />
+        <circle cx="1195" cy="755" r="11" class="ponto" />
+    </svg>
+
+    <a href="pagina3.html">
+        <button class="botao-proximo">Próximo</button>
+    </a>
+
+
+
+</body>
+
+</html>

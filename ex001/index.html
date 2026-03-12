@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você 💙</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1f3d, #102c54, #0d2f66);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            animation: fadeIn 1.2s ease;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 10px;
+            border-radius: 35px;
+            padding: 3px;
+            background: linear-gradient(45deg, #4da6ff, #ffffff, #4da6ff, #ffffff);
+            background-size: 300%;
+            animation: borderMove 8s linear infinite;
+            z-index: -4;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 15px;
+            background: linear-gradient(135deg, #0a1f3d, #102c54, #0d2f66);
+            border-radius: 30px;
+            z-index: -3;
+        }
+
+        header {
+            position: relative;
+            overflow: hidden;
+            background: rgba(15, 48, 87, 0.35);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            text-align: center;
+            width: 90%;
+            margin-top: 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6),
+                0 0 25px rgba(77, 166, 255, 0.4);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 25px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            letter-spacing: 4px;
+            background: linear-gradient(45deg, #4da6ff, #ffffff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hearts span {
+            position: absolute;
+            font-size: 18px;
+            opacity: 0.25;
+            animation: floatHearts 6s linear infinite;
+        }
+
+        .hearts span:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .hearts span:nth-child(2) {
+            left: 30%;
+            animation-delay: 2s;
+        }
+
+        .hearts span:nth-child(3) {
+            left: 50%;
+            animation-delay: 1s;
+        }
+
+        .hearts span:nth-child(4) {
+            left: 70%;
+            animation-delay: 3s;
+        }
+
+        .hearts span:nth-child(5) {
+            left: 85%;
+            animation-delay: 4s;
+        }
+
+        .container {
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            animation: fadeUp 1.4s ease;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 100px;
+            width: 375px;
+            text-align: center;
+
+            box-shadow: 0 0 15px #4da6ff,
+                0 0 30px rgba(77, 166, 255, 0.6),
+                0 20px 40px rgba(0, 0, 0, 0.5);
+
+            overflow: hidden;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            z-index: 0;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 55px;
+            background: linear-gradient(90deg, transparent, #4da6ff, #ffffff, #4da6ff, transparent);
+            background-size: 300% 300%;
+            animation: borderMove 4s linear infinite;
+            filter: blur(8px);
+            opacity: 0.9;
+            z-index: -1;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s;
+        }
+
+        .card img:hover {
+            transform: scale(1.05);
+        }
+
+        .card h2 {
+            font-size: 34px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #4da6ff;
+            z-index: 0;
+        }
+
+        .card p {
+            opacity: 0.8;
+            font-size: 15px;
+            margin-top: 10px;
+            z-index: 0;
+        }
+
+        .box {
+            height: 420px;
+            width: 320px;
+
+            position: absolute;
+
+            background: linear-gradient(160deg, #0f2d4f, #0a1f3d);
+            border-radius: 25px;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.7),
+                0 0 20px rgba(77, 166, 255, 0.25);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            padding-top: 35px;
+            padding-bottom: 25px;
+
+            border: 1px solid rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(10px);
+        }
+
+
+        .left-box {
+            bottom: 50px;
+            left: 60px;
+        }
+
+        .vinyl {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            position: relative;
+
+            background:
+                repeating-radial-gradient(circle, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 2px),
+                radial-gradient(circle, #111 30%, #000 70%);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            animation: spin 9s linear infinite;
+
+            top: -40px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.9),
+                0 0 20px rgba(77, 166, 255, 0.3);
+        }
+
+
+
+        .vinyl::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+
+            background: linear-gradient(120deg, transparent 40%, rgba(255, 255, 255, 0.3), transparent 60%);
+
+            animation: shine 8s linear infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cover {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0)
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .player-controls {
+            display: flex;
+            gap: 20px;
+
+            margin-top: auto;
+        }
+
+        .player-controls button {
+
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: white;
+            font-size: 20px;
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 50%;
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: 0.3s;
+
+            box-shadow: 0 0 10px rgba(77, 166, 255, 0.3);
+        }
+
+        .player-controls button:hover {
+
+            transform: scale(1.15);
+            background: #4da6ff;
+            color: #0a1f3d;
+
+            box-shadow: 0 0 20px #4da6ff;
+
+        }
+
+        .player-controls button:hover {
+            transform: scale(1.2);
+            box-shadow:
+                0 0 20px #4da6ff;
+        }
+
+        .eletric-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .eletric-line {
+            fill: none;
+            stroke: #7df9ff;
+            stroke-width: 2.5;
+            filter: drop-shadow(0 0 5px #7df9ff) drop-shadow(0 0 10px #4da6ff) drop-shadow(0 0 20px #4da6ff);
+
+            animation: eletricMove 1s linear infinite;
+        }
+
+        @keyframes eletricMove {
+            0% {
+                stroke-dashoffset: 0;
+            }
+
+            100% {
+                stroke-dashoffset: -40;
+            }
+        }
+
+        .arrow-btn {
+            text-decoration: none;
+            font-size: 28px;
+            padding: 15px 25px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #4da6ff, #ffffff);
+            color: #0a1f3d;
+            font-weight: bold;
+            transition: 0.4s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .arrow-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #4da6ff;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.2;
+            animation: floatPage 10s linear infinite;
+        }
+
+        .floating-hearts span:nth-child(1) {
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-hearts span:nth-child(2) {
+            left: 20%;
+            animation-delay: 3s;
+        }
+
+        .floating-hearts span:nth-child(3) {
+            left: 40%;
+            animation-delay: 1s;
+        }
+
+        .floating-hearts span:nth-child(4) {
+            left: 60%;
+            animation-delay: 4s;
+        }
+
+        .floating-hearts span:nth-child(5) {
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-hearts span:nth-child(6) {
+            left: 90%;
+            animation-delay: 5s;
+        }
+
+        @keyframes floatHearts {
+            0% {
+                top: 100%;
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 0.4;
+            }
+
+            100% {
+                top: -20%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatPage {
+            0% {
+                top: 110%;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.3;
+            }
+
+            100% {
+                top: -10%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes borderMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("https://www.transparenttextures.com/patterns/stardust.png");
+            opacity: 1;
+            z-index: -1;
+            pointer-events: none;
+            animation: starsMove 20s linear infinite;
+        }
+
+        @keyframes starsMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 1000px 1000px;
+            }
+        }
+
+        .vinyl.change {
+            animation: vinylChange 0.8s ease;
+        }
+
+        @keyframes vinylChange {
+            0% {
+                transform: translateY(0) rotate(0);
+            }
+
+            40% {
+                transform: translateY(-40px) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+
+        .teia {
+            mix-blend-mode: screen;
+            position: fixed;
+            width: 180px;
+            pointer-events: none;
+            z-index: 1;
+
+
+        }
+
+        .teia-top-left {
+            top: 0;
+            left: 0;
+        }
+
+        .teia-top-right {
+            top: 0;
+            right: 0;
+        }
+
+        .teia-bottom-left {
+            bottom: 0;
+            left: 0;
+        }
+
+        .teia-bottom-right {
+            bottom: 0;
+            right: 0;
+        }
+
+        #songTitle {
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-bottom: 8px;
+
+            text-align: center;
+
+            letter-spacing: 0.5px;
+
+            color: white;
+
+            text-shadow: 0 0 8px rgba(77, 166, 255, 0.6);
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 5px;
+
+            background: #ffffff15;
+            border-radius: 10px;
+
+            margin: 10px auto;
+
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+
+            background: linear-gradient(90deg, #4da6ff, #ffffff);
+
+            border-radius: 10px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #4da6ff, #ffffff);
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .time {
+            width: 220px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: white;
+            opacity: 0.8;
+            margin: auto;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <div class="floating-hearts">
+        <span>💙</span>
+        <span>🤍</span>
+        <span>💙</span>
+        <span>🤍</span>
+        <span>💙</span>
+        <span>🤍</span>
+    </div>
+
+    <header>
+        <h1>De Brayan 💙</h1>
+        <div class="hearts">
+            <span>💙</span>
+            <span>🤍</span>
+            <span>💙</span>
+            <span>🤍</span>
+            <span>💙</span>
+        </div>
+    </header>
+
+    <img src="teia1.png" class="teia teia-top-left"> <img src="teia2.png" class="teia teia-top-right">
+    <img src="teia3.png" class="teia teia-bottom-left"> <img src="teia4.png" class="teia teia-bottom-right">
+
+
+
+    <div class="stars"></div>
+    <div class="container">
+        <div class="card">
+
+            <svg class="eletric-frame" viewBox="0 0 100 100" preserveAspectRatio="none">
+
+                <defs>
+                    <filter id="eletricDistortion">
+
+                        <feTurbulence type="fractalNoise" baseFrequency="0.02" numoctaves="2" result="noise">
+
+                            <animate attributeName="baseFrequency" values="0.02; 0.03; 0.02" dur="0.6s"
+                                repeatCount="indefinite" />
+
+                        </feTurbulence>
+
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R"
+                            yChannelSelector="G" />
+                    </filter>
+                </defs>
+                <rect x="2" y="2" width="96" height="96" rx="10" filter="url(#eletricDistortion)"
+                    class="eletric-line" />
+            </svg>
+
+            <img src="central.jpeg" alt="Foto">
+            <h2>Maria Clara Blanc</h2>
+            <p>Clique na seta ao lado</p>
+        </div>
+        <a href="pagina2.html" class="arrow-btn">Continuar ➜</a>
+
+        <div class="box left-box">
+
+            <div class="vinyl" id="vinyl">
+
+                <img src="capa1.jpg" id="cover" class="cover">
+
+                <audio id="music"></audio>
+
+            </div>
+
+            <h3 id="songTitle">Título da Música</h3>
+
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+
+            <div class="time">
+                <span id="currentTime">0:00</span> <span id="duration">0:00</span>
+            </div>
+            <div class="player-controls">
+
+                <button onclick="prevSong()">⏮</button>
+
+                <button onclick="toggleMusic()" id="playBtn">▶</button>
+
+                <button onclick="nextSong()">⏭</button>
+
+            </div>
+
+
+
+            <script>
+
+                const progressBar = document.querySelector(".progress-bar");
+                const progress = document.querySelector(".progress");
+                const songTitle = document.getElementById("songTitle");
+                const music = document.getElementById("music");
+                const cover = document.getElementById("cover");
+                const playBtn = document.getElementById("playBtn");
+                const vinyl = document.getElementById("vinyl");
+
+                let songs = [
+
+                    {
+                        src: "JVKE - golden hour  Piano Cover by Pianella Piano - Jova Musique - Pianella Piano (youtube).mp3",
+                        cover: "dark1.jpeg",
+                        title: "Golden Hour"
+                    },
+
+                    {
+                        src: "followU.bnd - Bring Me the Horizon (youtube).mp3",
+                        cover: "dark2.jpeg",
+                        title: "Follow U"
+                    },
+
+                    {
+                        src: "Indila - Love Story (Piano Cover) - Atlantic Lights (youtube).mp3",
+                        cover: "dark3.jpeg",
+                        title: "Love Story"
+                    }
+
+                ];
+
+                let currentSong = 0;
+
+                function loadSong(index) {
+
+                    vinyl.classList.add("chance");
+
+                    setTimeout(() => {
+
+                        music.src = songs[index].src;
+                        cover.src = songs[index].cover;
+                        songTitle.textContent = songs[index].title;
+
+                    }, 300);
+
+                    setTimeout(() => {
+                        vinyl.classList.remove("change");
+                    }, 800);
+                }
+
+                function toggleMusic() {
+
+                    if (music.paused) {
+
+                        music.play();
+                        playBtn.innerHTML = "⏸";
+
+                        vinyl.classList.remove("pause");
+
+                    } else {
+
+                        music.pause();
+                        playBtn.innerHTML = "▶";
+
+                        vinyl.classList.add("pause");
+
+                    }
+
+                }
+
+                function nextSong() {
+
+                    currentSong++;
+
+                    if (currentSong >= songs.length) {
+
+                        currentSong = 0;
+
+                    }
+
+                    loadSong(currentSong);
+                    music.play();
+
+                    playBtn.innerHTML = "⏸";
+                    vinyl.classList.remove("pause");
+
+                }
+
+                function prevSong() {
+
+                    currentSong--;
+
+                    if (currentSong < 0) {
+
+                        currentSong = songs.length - 1;
+
+                    }
+
+                    loadSong(currentSong);
+                    music.play();
+
+                    playBtn.innerHTML = "⏸";
+                    vinyl.classList.remove("pause");
+
+                }
+
+                music.addEventListener("ended", nextSong);
+
+                loadSong(currentSong);
+
+                music.addEventListener("timeupdate", () => {
+
+                    let progressPercent = (music.currentTime / music.duration) * 100;
+                    document.querySelector(".progress").style.width = progressPercent + "%";
+                });
+
+                const currentTimeEl = document.getElementById("currentTime");
+                const durationEl = document.getElementById("duration");
+
+                music.addEventListener("timeupdate", () => {
+
+                    let current = music.currentTime;
+                    let duration = music.duration;
+
+                    if (duration) {
+
+                        let currentMin = Math.floor(current / 60);
+                        let currentSec = Math.floor(current % 60);
+
+                        if (currentSec < 10) currentSec = "0" + currentSec;
+
+                        currentTimeEl.textContent = currentMin + ":" + currentSec;
+
+                        let durationMin = Math.floor(duration / 60);
+                        let durationSec = Math.floor(duration % 60);
+
+                        if (durationSec < 10) durationSec = "0" + durationSec;
+
+                        durationEl.textContent = durationMin + ":" + durationSec;
+
+                    }
+
+                });
+
+                music.addEventListener("timeupdate", () => {
+
+                    let porcent = (music.currentTime / music.duration) * 100;
+                    progress.style.width = porcent + "%";
+                });
+
+                progressBar.addEventListener("click", (e) => {
+
+                    let width = progressBar.clientWidth;
+                    let clickX = e.offsetX;
+                    let duration = music.duration;
+
+                    music.currentTime = (clickX / width) * duration;
+
+                });
+
+            </script>
+
+
+</body>
+
+</html>
